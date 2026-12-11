@@ -1,0 +1,18 @@
+# Core Object Detection & Vision Transformer Framework
+ultralytics>=8.3.0
+sahi>=0.11.18
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Export & Edge Deployment
+onnx>=1.15.0
+onnxslim>=0.1.31
+
+# Computer Vision, Annotation QA & Reporting
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+PyYAML>=6.0.1
+tqdm>=4.66.0

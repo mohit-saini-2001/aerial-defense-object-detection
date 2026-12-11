@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Datasets, runs & model weights
+datasets/
+data/
+runs/
+outputs/
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
