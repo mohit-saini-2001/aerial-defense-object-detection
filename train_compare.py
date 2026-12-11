@@ -65,7 +65,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     device = 0 if torch.cuda.is_available() else "cpu"
-    project_dir = Path(args.project)
+    project_dir = Path(args.project).resolve().resolve()
     project_dir.mkdir(parents=True, exist_ok=True)
 
     benchmark_rows: List[Dict] = []
@@ -91,7 +91,7 @@ def main() -> None:
         verbose=True,
     )
 
-    yolo_best_path = project_dir / "yolo_aerial" / "weights" / "best.pt"
+    yolo_best_path = Path(yolo_model.trainer.save_dir) / "weights" / "best.pt"
     yolo_best = YOLO(str(yolo_best_path))
     yolo_val = yolo_best.val(data=args.data, imgsz=args.imgsz, device=device)
     benchmark_rows.append(extract_metrics(f"YOLO ({args.yolo_weights})", yolo_val))
@@ -124,7 +124,7 @@ def main() -> None:
             verbose=True,
         )
 
-        rtdetr_best_path = project_dir / "rtdetr_aerial" / "weights" / "best.pt"
+        rtdetr_best_path = Path(rtdetr_model.trainer.save_dir) / "weights" / "best.pt"
         rtdetr_best = RTDETR(str(rtdetr_best_path))
         rtdetr_val = rtdetr_best.val(data=args.data, imgsz=args.imgsz, device=device)
         benchmark_rows.append(extract_metrics(f"Vision Transformer ({args.rtdetr_weights})", rtdetr_val))
